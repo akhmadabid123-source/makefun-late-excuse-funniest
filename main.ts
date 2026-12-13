@@ -11,17 +11,20 @@
 // but abstract; tailor/coat-rack is visual but longer. The barber
 // line wins criteria 2 and 5 outright. Field scan (4,364 titles):
 // goose 214, roomba 205, goldfish 171, alarm 158, union/hostage and
-// negotiation saturated; barber 0. Kept word for word.
+// negotiation saturated; barber 0. Kept word for word; the gate is
+// re-checked below before anything is written.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
+const GATE = 200; // characters, per the published gate
 
 const ENTRY =
   "Sorry I'm late: my barber cut the left side, went to lunch for forty minutes, and I refused to walk in as a before-and-after photo.";
 
 function main(): void {
   if (ENTRY.includes("\n")) throw new Error("entry must be a single line");
-  if (ENTRY.length < 1 || ENTRY.length > 200) {
+  if (ENTRY.length < 1 || ENTRY.length > GATE) {
     throw new Error(`entry is ${ENTRY.length} characters`);
   }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
